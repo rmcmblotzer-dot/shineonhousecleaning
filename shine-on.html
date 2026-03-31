@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shine On House Cleaning — West Valley, AZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sage:     #7a9e87;
+  --sage-lt:  #c4d9cc;
+  --sage-xlt: #eaf2ed;
+  --cream:    #faf8f4;
+  --warm:     #f0ebe1;
+  --brown:    #5b3418;
+  --brown-lt: #8a5c3a;
+  --text:     #2e2e2e;
+  --muted:    #7a7469;
+  --white:    #ffffff;
+  --border:   #ddd8ce;
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Jost', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ── Top bar ── */
+.topbar {
+  background: var(--sage);
+  color: var(--white);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+}
+
+/* ── Nav ── */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--brown);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.nav-logo span { font-style: italic; color: var(--sage); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sage); }
+.nav-cta {
+  background: var(--sage) !important;
+  color: var(--white) !important;
+  padding: 10px 24px;
+  border-radius: 2px;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--brown) !important; }
+
+/* ── Hero ── */
+.hero {
+  background: var(--warm);
+  padding: 110px 48px 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  top: -120px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 60px solid var(--sage-lt);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--sage);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.5vw, 76px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--brown);
+  margin-bottom: 22px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--sage);
+  font-weight: 400;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 420px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.hero-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--brown);
+  text-decoration: none;
+  border-bottom: 2px solid var(--sage-lt);
+  padding-bottom: 4px;
+  transition: border-color 0.2s, color 0.2s;
+  margin-bottom: 10px;
+}
+.hero-phone:hover { color: var(--sage); border-color: var(--sage); }
+.hero-note {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 36px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--brown);
+  color: var(--white);
+  padding: 15px 32px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn:hover { background: var(--sage); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: var(--brown);
+  border: 1.5px solid var(--brown);
+  margin-left: 14px;
+}
+.btn-outline:hover { background: var(--brown); color: var(--white); }
+
+/* Hero right — decorative tile */
+.hero-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+.hero-tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hero-tile:first-child {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.tile-icon { font-size: 22px; }
+.tile-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+.hero-tile:first-child .tile-label { color: var(--white); }
+.tile-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.hero-tile:first-child .tile-sub { color: rgba(255,255,255,0.7); }
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 48px;
+  background: var(--sage-xlt);
+  border-top: 1px solid var(--sage-lt);
+  border-bottom: 1px solid var(--sage-lt);
+}
+.divider-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--sage);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+.divider-dot { color: var(--sage-lt); font-size: 20px; }
+
+/* ── Sections ── */
+.section { padding: 90px 48px; }
+.section-alt { background: var(--white); }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--sage);
+  display: block;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--brown);
+  margin-bottom: 48px;
+  max-width: 520px;
+}
+.section-title em { font-style: italic; color: var(--sage); font-weight: 400; }
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.service-card {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--sage-lt);
+  transition: background 0.25s, width 0.25s;
+}
+.service-card:hover { border-color: var(--sage); transform: translateY(-3px); }
+.service-card:hover::before { background: var(--sage); width: 4px; }
+.service-icon { font-size: 28px; margin-bottom: 14px; }
+.service-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.service-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Why section */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.why-left p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+.why-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.why-item {
+  display: flex;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.why-item:first-child { border-top: 1px solid var(--border); }
+.why-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--sage);
+  font-weight: 600;
+  flex-shrink: 0;
+  padding-top: 3px;
+  width: 22px;
+}
+.why-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--brown);
+  margin-bottom: 5px;
+}
+.why-body {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Testimonial */
+.testimonial-section {
+  background: var(--sage);
+  padding: 80px 48px;
+  text-align: center;
+}
+.testimonial-quote {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 36px);
+  font-style: italic;
+  color: var(--white);
+  max-width: 700px;
+  margin: 0 auto 24px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+.testimonial-attr {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+.stars {
+  font-size: 18px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+/* Form */
+.form-section {
+  background: var(--warm);
+  padding: 90px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.form-intro p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-top: 16px;
+  max-width: 380px;
+}
+.form-details {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.form-detail-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.quote-form input,
+.quote-form textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  background: var(--white);
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.quote-form input:focus,
+.quote-form textarea:focus { border-color: var(--sage); }
+.quote-form textarea { height: 110px; resize: vertical; }
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--sage);
+  color: var(--white);
+  padding: 16px 32px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.2s;
+  width: 100%;
+}
+.submit-btn:hover { background: var(--brown); }
+
+/* Footer */
+footer {
+  background: var(--brown);
+  color: rgba(255,255,255,0.5);
+  padding: 56px 48px 36px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.footer-brand span { font-style: italic; color: var(--sage-lt); }
+.footer-tagline { font-size: 13px; line-height: 1.65; }
+.footer-col h4 {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.footer-col p, .footer-col a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--sage-lt); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade { animation: fadeUp 0.65s ease both; }
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.25s; }
+.d3 { animation-delay: 0.4s; }
+.d4 { animation-delay: 0.55s; }
+
+/* Mobile */
+@media (max-width: 860px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 60px 24px; }
+  .hero::after { display: none; }
+  .hero-visual { display: none; }
+  .divider { flex-wrap: wrap; gap: 14px; padding: 28px 24px; }
+  .section { padding: 64px 24px; }
+  .testimonial-section { padding: 60px 24px; }
+  .why-grid { grid-template-columns: 1fr; gap: 32px; }
+  .form-section { grid-template-columns: 1fr; padding: 64px 24px; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">Now accepting new clients in the West Valley &nbsp;·&nbsp; Call or text (480) 779-8091</div>
+
+<nav>
+  <a class="nav-logo" href="#"><span>Shine On</span> House Cleaning</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#quote">Get a Quote</a></li>
+    <li><a class="nav-cta" href="tel:4807798091">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade d1">West Valley, AZ · Independently Owned</div>
+    <h1 class="fade d2">A cleaner home.<br><em>Every single time.</em></h1>
+    <p class="hero-sub fade d3">Detail-focused, reliable house cleaning from a single dedicated cleaner — not a rotating crew. You know who's coming, and they know exactly how you like it.</p>
+    <a class="hero-phone fade d3" href="tel:4807798091">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.1 2.38 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+      (480) 779-8091
+    </a>
+    <span class="hero-note fade d3">Call or text anytime</span>
+    <div class="fade d4">
+      <a class="btn" href="#quote">Request a Free Quote</a>
+      <a class="btn btn-outline" href="#services">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-visual fade d3">
+    <div class="hero-tile">
+      <div class="tile-icon">✦</div>
+      <div class="tile-label">Same Cleaner Every Visit</div>
+      <div class="tile-sub">No strangers in your home.</div>
+    </div>
+    <div class="hero-tile">
+      <div class="tile-icon">🏡</div>
+      <div class="tile-label">West Valley Local</div>
+      <div class="tile-sub">Serving your neighborhood.</div>
+    </div>
+    <div class="hero-tile">
+      <div class="tile-icon">⏱</div>
+      <div class="tile-label">No Rush Jobs</div>
+      <div class="tile-sub">Time to clean it right.</div>
+    </div>
+    <div class="hero-tile">
+      <div class="tile-icon">💬</div>
+      <div class="tile-label">Free Walkthrough</div>
+      <div class="tile-sub">Quote before you commit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<div class="divider">
+  <div class="divider-item">✓ &nbsp;Licensed &amp; Insured</div>
+  <div class="divider-dot">·</div>
+  <div class="divider-item">✓ &nbsp;Consistent Scheduling</div>
+  <div class="divider-dot">·</div>
+  <div class="divider-item">✓ &nbsp;Thorough, Detail-Focused</div>
+  <div class="divider-dot">·</div>
+  <div class="divider-item">✓ &nbsp;Small Business, Personal Touch</div>
+</div>
+
+<!-- Services -->
+<section class="section section-alt" id="services">
+  <div class="section-label">Services</div>
+  <h2 class="section-title">Cleaning plans for <em>every home</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-name">Bi-Weekly Cleaning</div>
+      <div class="service-desc">Stay consistently fresh. Your most popular option — regular upkeep on a schedule that works.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📅</div>
+      <div class="service-name">Monthly Cleaning</div>
+      <div class="service-desc">A deep reset once a month. Perfect for lower-traffic homes or as a complement to your own cleaning.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">First-Time Reset Clean</div>
+      <div class="service-desc">Starting fresh. A thorough top-to-bottom clean to establish a new baseline for your home.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <div class="service-name">Move-In / Move-Out</div>
+      <div class="service-desc">Leave it spotless — or arrive to one. Detailed cleaning for transitions that matter.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Why section -->
+<section class="section" id="why">
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-label">Why Independent</div>
+      <h2 class="section-title">Not a franchise.<br><em>A person.</em></h2>
+      <p>When you hire Shine On, you're hiring a real person who takes real pride in their work — not a dispatch system sending whoever's available.</p>
+      <a class="btn" href="#quote">Get Your Free Quote →</a>
+    </div>
+    <div class="why-items">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div>
+          <div class="why-title">Same cleaner every visit</div>
+          <div class="why-body">No explaining your preferences twice. No wondering who's coming. Just a familiar face who knows your home.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div>
+          <div class="why-title">No company time pressure</div>
+          <div class="why-body">Big services rush jobs to hit quotas. As an independent, every home gets the full attention it deserves.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div>
+          <div class="why-title">Small schedule, consistent care</div>
+          <div class="why-body">A limited client list means you're never an afterthought. You get reliable scheduling and genuine accountability.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div>
+          <div class="why-title">Support a local business</div>
+          <div class="why-body">Your money stays in the West Valley — not with a national franchise. That matters.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section class="testimonial-section">
+  <div class="stars">★★★★★</div>
+  <p class="testimonial-quote">"She remembered exactly how I like things arranged and never has to be told twice. My house has never felt so consistently clean."</p>
+  <div class="testimonial-attr">— Satisfied client, Chandler AZ</div>
+</section>
+
+<!-- Quote form -->
+<section class="form-section" id="quote">
+  <div class="form-intro">
+    <div class="section-label">Free Walkthrough</div>
+    <h2 class="section-title">Let's talk about <em>your home</em></h2>
+    <p>No commitment, no pressure. We'll walk through your space, talk about what you need, and give you a clear quote before anything starts.</p>
+    <div class="form-details">
+      <div class="form-detail">
+        <div class="form-detail-icon">📞</div>
+        <span>We'll reach out within 24 hours</span>
+      </div>
+      <div class="form-detail">
+        <div class="form-detail-icon">🏠</div>
+        <span>In-person walkthrough, no obligation</span>
+      </div>
+      <div class="form-detail">
+        <div class="form-detail-icon">💵</div>
+        <span>Transparent, upfront pricing</span>
+      </div>
+    </div>
+  </div>
+  <form class="quote-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">Your Name</label>
+        <input id="fname" type="text" placeholder="Jane Smith">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel" placeholder="(480) 555-0100">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="address">Home Address</label>
+      <input id="address" type="text" placeholder="123 Main St, Gilbert, AZ">
+    </div>
+    <div class="form-group">
+      <label for="service">Service Interested In</label>
+      <input id="service" type="text" placeholder="e.g. Bi-weekly cleaning, Move-out...">
+    </div>
+    <div class="form-group">
+      <label for="notes">Tell us about your home</label>
+      <textarea id="notes" placeholder="Approx. sq ft, number of bedrooms, pets, anything we should know..."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Request My Free Walkthrough →</button>
+    <p id="form-msg" style="text-align:center;font-size:13px;color:var(--sage);display:none;margin-top:8px;">
+      ✓ Thanks! We'll be in touch within 24 hours.
+    </p>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand"><span>Shine On</span> House Cleaning</div>
+      <p class="footer-tagline">Independently owned and operated in the West Valley. Real care, real consistency — every visit.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Bi-Weekly Cleaning</a>
+      <a href="#services">Monthly Cleaning</a>
+      <a href="#services">First-Time Reset</a>
+      <a href="#services">Move-In / Move-Out</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:4807798091">(480) 779-8091</a>
+      <p>Call or text anytime</p>
+      <a href="https://facebook.com" target="_blank">Facebook: Shine On House Cleaning</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Shine On House Cleaning · West Valley, AZ</span>
+    <span>Independently owned &amp; operated</span>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('form-msg').style.display = 'block';
+  e.target.querySelector('.submit-btn').textContent = 'Sent!';
+  e.target.querySelector('.submit-btn').style.background = 'var(--brown)';
+}
+</script>
+
+</body>
+</html>

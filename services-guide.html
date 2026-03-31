@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services & Products Guide | Shine On House Cleaning</title>
+<meta name="description" content="What's included in your clean, the products we use, available add-ons, and honest notes on what we can and can't do. Shine On House Cleaning, West Valley AZ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #faf6ef;
+    --brown: #3b2010;
+    --brown-mid: #6b3a1f;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --warm-white: #fff9f2;
+    --gray-text: #7a6a5a;
+    --card-bg: #ffffff;
+    --border: #e8ddd0;
+    --green: #4a7c59;
+    --red-soft: #8b3a3a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #d4c4b0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--brown) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--brown) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #d4c4b0;
+    border-radius: 2px;
+  }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    background: var(--brown);
+    padding: 72px 24px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(200,146,42,0.13) 0%, transparent 65%);
+  }
+
+  .page-hero-inner { position: relative; max-width: 680px; margin: 0 auto; }
+
+  .page-hero .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,146,42,0.35);
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: var(--warm-white);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .page-hero h1 em { font-style: italic; color: var(--gold-light); }
+
+  .page-hero p {
+    color: #a09080;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── JUMP NAV ── */
+  .jump-nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 90;
+    overflow-x: auto;
+  }
+
+  .jump-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+  }
+
+  .jump-nav a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--gray-text);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .jump-nav a:hover { color: var(--brown); border-bottom-color: var(--gold); }
+
+  /* ── MAIN LAYOUT ── */
+  .page-body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  /* ── SECTION BLOCKS ── */
+  .content-section {
+    margin-bottom: 72px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    color: var(--brown);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .section-intro {
+    color: var(--gray-text);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 36px;
+  }
+
+  .gold-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 16px 0 36px;
+  }
+
+  /* ── DEEP CLEAN BANNER ── */
+  .deep-clean-banner {
+    background: var(--brown);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .deep-clean-banner::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(200,146,42,0.18) 0%, transparent 70%);
+  }
+
+  .deep-clean-banner .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--brown);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+
+  .deep-clean-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--warm-white);
+    margin-bottom: 12px;
+  }
+
+  .deep-clean-banner p {
+    color: #a09080;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 620px;
+  }
+
+  /* ── CHECKLIST ── */
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .check-item:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(59,32,16,0.07); }
+
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .check-icon.yes { background: rgba(74,124,89,0.12); color: var(--green); }
+  .check-icon.no  { background: rgba(139,58,58,0.10); color: var(--red-soft); }
+
+  .check-item p { font-size: 14px; color: var(--brown); line-height: 1.5; }
+  .check-item p small { display: block; color: var(--gray-text); font-size: 13px; margin-top: 3px; }
+
+  /* ── ADD-ONS ── */
+  .addon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .addon-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .addon-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .addon-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(59,32,16,0.1); }
+  .addon-card:hover::after { transform: scaleX(1); }
+
+  .addon-icon { font-size: 28px; margin-bottom: 10px; }
+
+  .addon-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .addon-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .addon-note { font-size: 12px; color: var(--gray-text); }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: border-color 0.2s;
+  }
+
+  .product-card:hover { border-color: var(--gold); }
+
+  .product-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .product-card span { font-size: 14px; color: var(--brown); line-height: 1.4; }
+
+  .product-note {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 20px;
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .product-note strong { color: var(--brown); display: block; margin-bottom: 4px; }
+
+  /* ── NOTES / LIMITATIONS ── */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .note-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 22px;
+    transition: border-color 0.2s;
+  }
+
+  .note-card:hover { border-color: rgba(200,146,42,0.4); }
+
+  .note-card-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .note-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .note-card p {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.65;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--brown);
+    border-radius: 14px;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(200,146,42,0.14) 0%, transparent 60%);
+  }
+
+  .cta-band > * { position: relative; }
+
+  .cta-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--warm-white);
+    margin-bottom: 12px;
+  }
+
+  .cta-band h2 em { font-style: italic; color: var(--gold-light); }
+
+  .cta-band p {
+    color: #9a8878;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--brown);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-ghost {
+    background: transparent;
+    color: #c4b09a;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #160a03;
+    color: #6a5545;
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline { font-size: 14px; color: #5a4535; margin-bottom: 24px; }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: #7a6050;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-copy { font-size: 12px; color: #3d2a1e; margin-top: 24px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--brown); padding: 20px; gap: 20px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .deep-clean-banner { padding: 28px 24px; }
+    .cta-band { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Shine On</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#why">Why Independent</a></li>
+    <li><a href="index.html#area">Service Area</a></li>
+    <li><a href="services-guide.html" class="active">Service Guide</a></li>
+    <li><a href="index.html#quote" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="eyebrow">Full Transparency</span>
+    <h1>The Complete<br><em>Service Guide</em></h1>
+    <p>Everything you need to know — what we clean, how we clean it, the products we use, and the honest limits of our service.</p>
+  </div>
+</div>
+
+<!-- JUMP NAV -->
+<div class="jump-nav">
+  <div class="jump-nav-inner">
+    <a href="#what-we-do">What's Included</a>
+    <a href="#addons">Add-Ons</a>
+    <a href="#not-covered">Not Covered</a>
+    <a href="#products">Products Used</a>
+    <a href="#notes">Good to Know</a>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- WHAT WE DO -->
+  <div class="content-section" id="what-we-do">
+    <span class="section-label">The Clean</span>
+    <h2 class="section-title">What Every Visit Covers</h2>
+    <p class="section-intro">Every service begins with understanding where your home is starting from. Here's how it works.</p>
+    <div class="gold-rule"></div>
+
+    <div class="deep-clean-banner">
+      <span class="badge">Deep Clean — First Visit Option</span>
+      <h3>The Deep Clean Reset</h3>
+      <p>A top-to-bottom wet wipe and clean of everything from light fixtures to baseboards. This brings your home fully up to standard so every following visit can be focused, efficient maintenance. Deep cleans are typically completed over two sessions and are priced higher than regular rotational cleans. <strong style="color:var(--gold-light)">You may bypass the deep clean if you choose</strong> — just let us know.</p>
+    </div>
+
+    <p style="font-size:13px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:18px;">Regular Clean Includes</p>
+    <div class="check-grid">
+      <div class="check-item">
+        <div class="check-icon yes">✓</div>
+        <p>High and low dry dusting<small>Vents, fans, ceiling corners, and baseboards</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon yes">✓</div>
+        <p>All surfaces wiped down<small>Countertops, shelves, ledges, and tabletops</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon yes">✓</div>
+        <p>Kitchen thoroughly cleaned<small>All appliances wiped, inside the microwave wet wiped and polished</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon yes">✓</div>
+        <p>Bathrooms cleaned & disinfected<small>Full scrub and sanitize of all bathroom surfaces</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon yes">✓</div>
+        <p>Beds made<small>Sheets straightened and pillows arranged</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon yes">✓</div>
+        <p>Vacuuming & mopping<small>All floors vacuumed, hard floors mopped</small></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD-ONS -->
+  <div class="content-section" id="addons">
+    <span class="section-label">Extras</span>
+    <h2 class="section-title">Optional Add-Ons</h2>
+    <p class="section-intro">Need a little more? These services can be added to any clean — just request them when you book.</p>
+    <div class="gold-rule"></div>
+
+    <div class="addon-grid">
+      <div class="addon-card">
+        <div class="addon-icon">🔥</div>
+        <div class="addon-price">$25</div>
+        <div class="addon-name">Inside Oven</div>
+        <div class="addon-note">Full interior clean including racks and glass door</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">❄️</div>
+        <div class="addon-price">$30</div>
+        <div class="addon-name">Inside Fridge / Freezer</div>
+        <div class="addon-note">Shelves, drawers, door seals, and interior walls</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">📐</div>
+        <div class="addon-price">By sqft</div>
+        <div class="addon-name">Baseboards</div>
+        <div class="addon-note">Priced based on home square footage</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon">🚪</div>
+        <div class="addon-price">$10</div>
+        <div class="addon-name">Doors & Doorframes</div>
+        <div class="addon-note">Per door — both sides and the full frame</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOT COVERED -->
+  <div class="content-section" id="not-covered">
+    <span class="section-label">Boundaries</span>
+    <h2 class="section-title">What Isn't Covered</h2>
+    <p class="section-intro">We want to be upfront about what falls outside our service so there are never any surprises.</p>
+    <div class="gold-rule"></div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <div class="check-icon no">✕</div>
+        <p>Waste cleanup<small>We do not clean feces or urine of any kind, and we do not clean litter boxes</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon no">✕</div>
+        <p>Excessive trash removal<small>We're happy to provide a reference if you need a junk removal service!</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon no">✕</div>
+        <p>Party cleanup<small>Post-event cleanups are outside our regular service scope</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon no">✕</div>
+        <p>Post-construction cleanup<small>Construction debris and dust require specialized equipment</small></p>
+      </div>
+      <div class="check-item">
+        <div class="check-icon no">✕</div>
+        <p>Laundry or dishes<small>These are not included in any service tier</small></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="content-section" id="products">
+    <span class="section-label">What We Bring</span>
+    <h2 class="section-title">Products We Use</h2>
+    <p class="section-intro">We use trusted, effective products that are safe for your home and family. Every product is chosen with care.</p>
+    <div class="gold-rule"></div>
+
+    <div class="products-grid">
+      <div class="product-card"><div class="product-dot"></div><span>Simple Green</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Mrs. Meyer's Clean Day <em style="font-size:12px; color:var(--gray-text)">(your scent choice)</em></span></div>
+      <div class="product-card"><div class="product-dot"></div><span>OdoBan — Pet Safe Floor Cleaner</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Pledge / Murphy's Oil Soap <em style="font-size:12px; color:var(--gray-text)">(wood surfaces)</em></span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Antibacterial Bathroom Cleaner</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Dawn Dish Soap</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Comet Soft Scrub</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Bar Keepers Friend Soft Cleanser</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>The Pink Stuff <em style="font-size:12px; color:var(--gray-text)">(tough tub & toilet stains)</em></span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Foaming Glass Cleaner</span></div>
+      <div class="product-card"><div class="product-dot"></div><span>Clorox Toilet Bowl Cleanser with Bleach</span></div>
+    </div>
+
+    <div class="product-note">
+      <strong>🌿 Arm &amp; Hammer Carpet Refresh — Available Upon Request</strong>
+      Just let us know when booking and we'll bring it along.
+    </div>
+
+    <div class="product-note" style="border-left-color: #e8b84b;">
+      <strong>🌸 Mrs. Meyer's Scent Selection</strong>
+      We carry 6 different Mrs. Meyer's scents. You choose your preferred scent before your first visit — just let us know.
+    </div>
+
+    <div class="product-note" style="border-left-color: var(--green); background: rgba(74,124,89,0.05);">
+      <strong>🔄 Prefer a Different Product? Have Your Own?</strong>
+      No problem at all. If there is a product you'd prefer we don't use, or if you'd like us to use your own supplies, just let us know and we will happily accommodate you.
+    </div>
+  </div>
+
+  <!-- NOTES / LIMITATIONS -->
+  <div class="content-section" id="notes">
+    <span class="section-label">Helpful to Know</span>
+    <h2 class="section-title">A Few Honest Notes</h2>
+    <p class="section-intro">These aren't restrictions — they're just things worth knowing so we can take the best possible care of your home and belongings.</p>
+    <div class="gold-rule"></div>
+
+    <div class="notes-grid">
+      <div class="note-card">
+        <span class="note-card-icon">📦</span>
+        <h4>Clutter & Item Count</h4>
+        <p>We're happy to move up to 15 items while cleaning. For areas with 15 or more items, we will clean around them rather than move everything. A little pre-visit tidying helps us do a more thorough job.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-card-icon">🛋️</span>
+        <h4>Heavy Furniture</h4>
+        <p>We cannot lift or move heavy furniture. If you'd like us to clean behind or under specific pieces, please move them before your visit and we'll clean those areas.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-card-icon">🪜</span>
+        <h4>Climbing & High Reach</h4>
+        <p>We do not climb ladders. However, we have specialized extension tools for high-reach areas like tall ceilings, high shelves, and ceiling fans — so nothing gets skipped.</p>
+      </div>
+      <div class="note-card">
+        <span class="note-card-icon">🏺</span>
+        <h4>Fragile & Breakable Items</h4>
+        <p>We are careful and light-handed with all items. For most things we'll lift and clean underneath. For items that appear very delicate — fine glasswork, thin sculptures, fine china — we will clean around them to keep your belongings safe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <h2>Ready to Get <em>Started?</em></h2>
+    <p>Request a free walkthrough quote — no pressure, no obligation. We'd love to take care of your home.</p>
+    <div class="cta-buttons">
+      <a href="index.html#quote" class="btn-primary">Request a Free Quote</a>
+      <a href="tel:4807798091" class="btn-ghost">📞 (480) 779-8091</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shine On House Cleaning</div>
+  <div class="footer-tagline">Independently Owned & Operated · West Valley, Arizona</div>
+  <div class="footer-links">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#why">Why Independent</a>
+    <a href="index.html#area">Service Area</a>
+    <a href="services-guide.html">Service Guide</a>
+    <a href="index.html#quote">Get a Quote</a>
+    <a href="tel:4807798091">(480) 779-8091</a>
+  </div>
+  <div class="footer-copy">© 2025 Shine On House Cleaning. All rights reserved.</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
